@@ -1,19 +1,18 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-function DashboardPage() {
-  return <h1>Dashboard Page</h1>;
-}
+import AppLayout from "@/layouts/AppLayout";
 
-function LoginPage() {
-  return <h1>Login Page</h1>;
-}
+import DashboardPage from "@/features/dashboard/pages/DashboardPage";
+import TasksPage from "@/features/tasks/pages/TasksPage";
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/login" element={<LoginPage />} />
+       <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/tasks" element={<TasksPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
